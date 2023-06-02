@@ -27,7 +27,7 @@ no usernames or password should be required
 [note from Kurt: choose Proxy Type of SOCKS5, and ensure that the "Send DNS through SOCKS5 proxy" selection is ON]
 The last thing to do is to connect to the CERN grafana server at the address http://np04-srv-009:3000/ via the configured browser.
 
-The grafana instance is configured to prompt you directly at the main DAQ dashboard. If you want to be able to edit the dashboards, you need credentials: instructions are [here](https://github.com/DUNE-DAQ/kafkaopmon/wiki/Graphic-operational-monitorin#credentials-for-the-cern-grafana).
+The grafana instance is configured to prompt you directly at the main DAQ dashboard. If you want to be able to edit the dashboards, you need credentials: instructions are [here](https://github.com/DUNE-DAQ/kafkaopmon/wiki/Graphic-operational-monitoring#credentials-for-the-cern-grafana).
 
 ## Grafana dashboards
 
