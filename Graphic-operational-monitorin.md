@@ -49,3 +49,11 @@ It is possible to configure how often the system publishes metric values. This c
 "DUNEDAQ_OPMON_INTERVAL": 2
 ```
 That is the number of second between `get_info()` calls. The default is 10 (seconds).
+
+## Credentials for the CERN grafana
+
+Credentials for grafana are necessary in case you want editing privileges. 
+
+The username and password for this server has to be given to you. Pop a message to `#np04-daq-integration` slack channel and someone will email you the email to set the credential. You will receive an email with a link to create your account. It is possible that the link you will receive will start with `localhost:` in that case the link might not work. Just copy it in your browser with the SOCKS proxy, and replace localhost with `np04-srv-009:`, it should work.
+
+
