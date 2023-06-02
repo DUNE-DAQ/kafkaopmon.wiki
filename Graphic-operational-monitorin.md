@@ -1,7 +1,7 @@
 Opmon has the capability to broadcast the metrics and the ERS logs (all severity levels) to a database. From here, a graphic user interface based on [Grafana](https://grafana.com/) can be used to monitor the status of the system.
 
 In general, the receiving database and the Grafana server can be setup anywhere using [pocket](https://github.com/DUNE-DAQ/pocket). But running from CERN, it's possible use the system installed there. What is left to the user is simply to pass the information to the configuration python script on where to broadcast the data. This is simply done using a block like 
-```
+```json
   "boot": {
     "disable_trace": true,
     "opmon_impl": "cern",
@@ -41,3 +41,11 @@ The whole thing is rather intuitive yet documentation is available [here](https:
 Your own process can be monitored and disentangled from all others as each one of your metric has a specific name that depend on the partition, application, etc. If a dashboard is created well enough, variables can be used to identify the partitions, the application, etc. There is no need to change the dashboard every time a user changes the partition.
 
 Dashboards can be saved and shared as json files. They are stored in a dedicated repository: [grafana dashboards](https://github.com/DUNE-DAQ/grafana-dashboards).
+
+## Useful options for configuration
+It is possible to configure how often the system publishes metric values. This can be done by changing the `boot.json` file created 
+ by `daqconf`. The section `env` can contain a variable
+```json
+"DUNEDAQ_OPMON_INTERVAL": 2
+```
+That is the number of second between `get_info()` calls. The default is 10 (seconds).
