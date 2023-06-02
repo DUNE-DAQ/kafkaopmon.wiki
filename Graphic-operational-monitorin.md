@@ -28,3 +28,16 @@ no usernames or password should be required
 The last thing to do is to connect to the CERN grafana server at the address http://np04-srv-009:3000/ via the configured browser.
 
 The grafana instance is configured to prompt you directly at the main DAQ dashboard. If you want to be able to edit the dashboards, you need credentials: instructions are [here](https://github.com/DUNE-DAQ/minidaqapp/wiki/Graphic-process-monitoring/_edit#how-to-get-the-credentials-for-the-cern-grafana).
+
+## Grafana dashboards
+
+Once you log in you should see something like 
+![DAQ overview](https://github.com/DUNE-DAQ/kafkaopmon/assets/31312964/a81b7a69-eab9-4beb-9d93-e316d8c3c33d)
+
+From here you can just select your partition and start monitoring your processes. The dashboard can be open either before or after you started the process: it does not matter because the intermediate database is always online.
+
+The whole thing is rather intuitive yet documentation is available [here](https://grafana.com/docs/grafana/latest/dashboards/?pg=docs).
+
+Your own process can be monitored and disentangled from all others as each one of your metric has a specific name that depend on the partition, application, etc. If a dashboard is created well enough, variables can be used to identify the partitions, the application, etc. There is no need to change the dashboard every time a user changes the partition.
+
+Dashboards can be saved and shared as json files. They are stored in a dedicated repository: [grafana dashboards](https://github.com/DUNE-DAQ/grafana-dashboards).
