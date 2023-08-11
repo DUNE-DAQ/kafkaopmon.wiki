@@ -54,6 +54,6 @@ That is the number of second between `get_info()` calls. The default is 10 (seco
 
 Credentials for grafana are necessary in case you want editing privileges. 
 
-The username and password for this server has to be given to you. Pop a message to `#np04-daq-integration` slack channel and someone will email you the email to set the credential. You will receive an email with a link to create your account. It is possible that the link you will receive will start with `localhost:` in that case the link might not work. Just copy it in your browser with the SOCKS proxy, and replace localhost with `np04-srv-009:`, it should work.
+The username and password for this server has to be given to you. Pop a message to `#np04-daq-integration` slack channel and someone will email you the email to set the credential. You will receive an email with a link to create your account. It is possible that the link you will receive will start with `localhost:` in that case the link might not work. Just copy it in your browser with the SOCKS proxy, and replace localhost with `http://np04-srv-017:`, it should work.
 
 
