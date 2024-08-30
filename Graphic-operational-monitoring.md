@@ -1,14 +1,16 @@
 Opmon has the capability to broadcast the metrics and the ERS logs (all severity levels) to a database. From here, a graphic user interface based on [Grafana](https://grafana.com/) can be used to monitor the status of the system.
 
-In general, the receiving database and the Grafana server can be setup anywhere using [pocket](https://github.com/DUNE-DAQ/pocket). But running from CERN, it's possible use the system installed there. What is left to the user is simply to pass the information to the configuration python script on where to broadcast the data. This is simply done using a block like 
-```json
-  "boot": {
-    "disable_trace": true,
-    "opmon_impl": "cern",
-    "ers_impl": "cern"
-  },
-```
-in the json fed to [daqconf](https://github.com/DUNE-DAQ/daqconf). 
+In general, the receiving database and the Grafana server can be setup anywhere using [pocket](https://github.com/DUNE-DAQ/pocket). But running from CERN, it's possible use the system installed there. What is left to the user is simply to configure the session to use the kafka service. 
+If you are using one of the available configurations, you need change the _session_ configuration using _dbe_ or your favourite text editor: the infrastructure application block should contain the application _cern-opmon-application-service_.
+
+![Screenshot from 2024-08-30 11-02-09](https://github.com/user-attachments/assets/54fe9aaf-2ad8-433e-a9db-dded19eea5a5)
+
+If in your database, that service is not available, the settings for the service to use the CERN dashboards are:
+
+![Screenshot from 2024-08-30 11-07-33](https://github.com/user-attachments/assets/626f3abb-7858-4ba5-9417-585d3ddde7c4)
+
+After that, just run with drunc as usual and use dashboards on grafana that are for v5.2 or higher. 
+
 These instructions focus on the CERN variant of the implementation, that can be used from any server in the CERN domain, not only np04 machines.
 
 # Access to the CERN Grafana server
