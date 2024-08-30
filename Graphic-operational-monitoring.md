@@ -45,12 +45,9 @@ Your own process can be monitored and disentangled from all others as each one o
 Dashboards can be saved and shared as json files. They are stored in a dedicated repository: [grafana dashboards](https://github.com/DUNE-DAQ/grafana-dashboards).
 
 ## Useful options for configuration
-It is possible to configure how often the system publishes metric values. This can be done by changing the `boot.json` file created 
- by `daqconf`. The section `env` can contain a variable
-```json
-"DUNEDAQ_OPMON_INTERVAL": 2
+It is possible to configure how often the system publishes metric values. This can be done by changing adding an environmental variable in your session. The variable is called `DUNEDAQ_OPMON_INTERVAL`. Again, it has to be linked in the environment section of the _session_. 
 ```
-That is the number of second between `get_info()` calls. The default is 10 (seconds).
+That is the number of second between `generate_opmon_data()` calls. The default is 10 (seconds).
 
 ## Credentials for the CERN grafana
 
